@@ -2014,6 +2014,7 @@ function mergeStates(local, cloud, cloudAt, preferCloud){
       if(preferCloud) loc = same;
       else if(lT !== cT) loc = lT > cT;
       else if(same) loc = true;
+      else if(lT > 0) loc = false;   /* отметки одинаковые, а содержимое разное: в облако писали позже (например, со старой версии сайта) — берём облако */
       else loc = scoreFest(lf[n]) > scoreFest(cf[n]);
       fests[n] = JSON.parse(JSON.stringify(loc ? lf[n] : cf[n]));
       if(!same){ if(loc) tookLocal.push(n); else tookCloud.push(n); }
